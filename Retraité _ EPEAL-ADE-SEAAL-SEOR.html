@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retraité / EPEAL-ADE-SEAAL-SEOR</title>
+<meta name="claude:search" content="Calculateur bilingue arabe/français de la pension de retraite nette en Algérie. On saisit le sexe, l'âge, les années validées et le salaire cotisable. Interface mobile 3D, حاسبة التقاعد.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(circle at 20% 10%,#1d5f8a,#07192b 70%);display:flex;align-items:center;justify-content:center;color:#10273d;min-height:100vh}
+.app{width:min(100vw,calc(100vh * 9 / 16),460px);min-width:min(100vw,340px);height:min(100vh,calc(100vw * 16 / 9),818px);background:linear-gradient(170deg,#e9f4fb,#cfe3f1);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px #0009,0 0 0 6px #0c2236,0 0 0 8px #3d6c8e}
+@media(max-width:500px){.app{width:100vw;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}
+header{background:linear-gradient(145deg,#1588b8,#0b3d66 75%);color:#fff;padding:14px 16px 18px;border-radius:0 0 28px 28px;box-shadow:0 7px 0 #082c4a,0 14px 22px #0004;text-align:center;position:relative;z-index:2;flex:none}
+header h1{font-size:17px;direction:ltr;text-shadow:0 2px 0 #062440,0 4px 8px #0006;line-height:1.4}
+header small{display:block;font-size:11px;opacity:.85;direction:ltr}
+header p{font-size:13px;margin-top:6px;font-weight:600;color:#ffe08a}
+.lang{display:inline-flex;margin-top:9px;background:#062440;border-radius:20px;padding:3px}
+.lang button{border:0;background:none;color:#cfe3f1;font:600 12px inherit;font-family:inherit;padding:5px 18px;border-radius:16px;cursor:pointer}
+.lang button.on{background:linear-gradient(#ffe39a,#f2ad24);color:#3b2600;box-shadow:0 3px 0 #a96f00}
+main{flex:1;overflow-y:auto;padding:22px 14px 26px}
+.card{background:linear-gradient(160deg,#fff,#f1f8fd);border-radius:20px;padding:14px;margin-bottom:16px;box-shadow:0 5px 0 #a9c7dc,0 12px 22px #0b3d6630,inset 0 1px 0 #fff}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 6px}
+label:first-child{margin-top:0}
+input{width:100%;border:0;border-radius:13px;padding:12px;font:700 18px system-ui,sans-serif;text-align:center;background:#e3eef7;color:#0b3d66;box-shadow:inset 0 3px 6px #0b3d6633;direction:ltr}
+input:focus{outline:3px solid #1588b8}
+.seg{display:flex;gap:8px;margin-bottom:6px}
+.seg button{flex:1;border:0;border-radius:13px;padding:10px 6px;font-family:inherit;font-size:13px;font-weight:700;background:#dcebf5;color:#0b3d66;box-shadow:0 4px 0 #a9c7dc;cursor:pointer}
+.seg button.on{background:linear-gradient(#1a98cb,#0d6391);color:#fff;box-shadow:0 2px 0 #06395a;transform:translateY(2px)}
+.five{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.five label{margin:0 0 4px;font-size:11px}
+.hint{font-size:11px;color:#4d6b82;margin-top:6px;line-height:1.6}
+.check{display:flex;gap:9px;align-items:center;font-size:13px;font-weight:600;margin-top:12px}
+.check input{width:20px;height:20px;box-shadow:none;flex:none}
+.go{width:100%;border:0;border-radius:18px;padding:15px;font-family:inherit;font-size:17px;font-weight:800;color:#3b2600;background:linear-gradient(#ffe39a,#f2ad24);box-shadow:0 7px 0 #a96f00,0 14px 20px #a96f0055;cursor:pointer;margin-bottom:20px}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 #a96f00}
+.result{background:linear-gradient(150deg,#12a374,#06573f);color:#fff;text-align:center;box-shadow:0 6px 0 #033a2a,0 14px 24px #0005}
+.big{font-size:36px;font-weight:900;direction:ltr;text-shadow:0 3px 0 #033a2a,0 6px 12px #0006;margin:4px 0}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px dashed #bcd3e4}
+.row:last-child{border:0}.row b{white-space:nowrap}bdi{direction:ltr;unicode-bidi:isolate}
+.msg{background:#fff1cc;border-radius:13px;padding:10px;font-size:12px;line-height:1.7;margin-bottom:12px;box-shadow:0 4px 0 #d9b552}
+.msg.bad{background:#ffe0dc;box-shadow:0 4px 0 #dc9a91}
+details{font-size:12px;line-height:1.8}summary{font-weight:800;font-size:13px;cursor:pointer}
+ul{padding-inline-start:18px;margin-top:8px}
+footer{text-align:center;font-size:11px;color:#4d6b82;line-height:1.7}
+[hidden]{display:none!important}
+
+/* calm theme */
+body{background:radial-gradient(circle at 30% 0%,#3d5a5b,#1c2b30 70%);color:#24383b}
+.app{background:#f3f1ec;box-shadow:0 30px 60px #0007,0 0 0 6px #22353a}
+header{background:linear-gradient(155deg,#4f7f7a,#2f5458);box-shadow:0 10px 24px #2f545840;border-radius:0 0 32px 32px}
+header h1{text-shadow:0 2px 6px #0003}
+header p{color:#f3dfc0;font-weight:600}
+.lang{background:#00000030}
+.lang button{color:#e6efec}
+.lang button.on{background:#f7f4ee;color:#2f5458;box-shadow:0 3px 8px #0003}
+.card{background:#fffdf9;border:1px solid #ebe6dc;box-shadow:0 3px 0 #e2dccf,0 14px 28px #3d4a3f14}
+input{background:#f1f2ed;color:#2f5458;box-shadow:inset 0 0 0 1px #dfe2da}
+input:focus{outline:2px solid #5f948c}
+.seg button{background:#eceee8;color:#4a605f;box-shadow:0 3px 0 #d8dbd2}
+.seg button.on{background:#5a8a83;color:#fff;box-shadow:0 1px 0 #3f6661}
+.hint,footer{color:#6b7a77}
+.go{color:#fff;background:linear-gradient(#c98f6b,#b97b58);box-shadow:0 5px 0 #945f42,0 14px 22px #945f4233}
+.go:active{box-shadow:0 1px 0 #945f42}
+.result{background:linear-gradient(155deg,#5f8f7a,#3c665a);color:#fff;border:0;box-shadow:0 4px 0 #2c4d44,0 16px 28px #2c4d4440}
+.big{text-shadow:0 3px 8px #0003}
+.row{border-bottom:1px solid #ebe6dc}
+.msg{background:#f8efdc;box-shadow:none;border:1px solid #ead9b4}
+.msg.bad{background:#f7e6e1;box-shadow:none;border-color:#e8c6bc}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<h1>Retraité / EPEAL-ADE-SEAAL-SEOR</h1>
+<small>Ouchefoun Mounir</small>
+<p data-t="title"></p>
+<div class="lang"><button type="button" id="ar">العربية</button><button type="button" id="fr">Français</button></div>
+</header>
+<main>
+<div class="card">
+<label data-t="sex"></label>
+<div class="seg" id="sex"><button type="button" data-v="m" class="on" data-t="man"></button><button type="button" data-v="f" data-t="woman"></button></div>
+<label data-t="age" for="age"></label><input id="age" inputmode="numeric" value="60">
+<div id="kidsBox" hidden><label data-t="kids" for="kids"></label><input id="kids" inputmode="numeric" value="0"></div>
+<label data-t="years" for="years"></label><input id="years" inputmode="decimal" placeholder="32">
+<div class="hint" data-t="yearsH"></div>
+</div>
+<div class="card">
+<label data-t="mode"></label>
+<div class="seg" id="mode"><button type="button" data-v="one" class="on" data-t="one"></button><button type="button" data-v="five" data-t="five"></button></div>
+<div id="oneBox"><label data-t="sal" for="sal"></label><input id="sal" inputmode="decimal" placeholder="80000"></div>
+<div id="fiveBox" hidden><label data-t="fiveL"></label><div class="five" id="five"></div></div>
+<div class="hint" data-t="salH"></div>
+<label class="check"><input type="checkbox" id="spouse"><span data-t="spouse"></span></label>
+</div>
+<button type="button" class="go" id="go" data-t="go"></button>
+<div id="out" aria-live="polite"></div>
+<div class="card"><details><summary data-t="law"></summary><ul id="laws"></ul></details></div>
+<footer data-t="foot"></footer>
+</main>
+</div>
+<script>
+const SNMG=24000,ALLOC_MIN=18000,SPOUSE=2500;
+const T={
+ar:{title:"حاسبة صافي معاش التقاعد",sex:"الجنس",man:"رجل",woman:"امرأة",age:"السن (سنة)",kids:"عدد الأولاد المربّين 9 سنوات على الأقل",years:"عدد سنوات العمل المعتمدة",yearsH:"15 سنة على الأقل للمعاش، منها 7.5 سنوات عمل فعلي باشتراكات مدفوعة.",mode:"طريقة إدخال الأجر",one:"أجر شهري واحد",five:"متوسط 5 سنوات",sal:"الأجر الشهري الخاضع للاشتراك (دج)",fiveL:"متوسط الأجر الشهري الخاضع للاشتراك لكل سنة (دج)",year:"السنة",salH:"أدخل الأجر قبل اقتطاع 9% والضريبة، دون منحة السلة والنقل والمنح العائلية. القانون يعتمد متوسط آخر 5 سنوات أو أحسن 5 سنوات. الأجر الواحد يعطي تقديرا تقريبيا.",spouse:"زوج(ة) مكفول(ة) دخله أقل من الحد الأدنى للمعاش",go:"احسب معاشي",net:"صافي المعاش الشهري",netA:"صافي منحة التقاعد الشهرية",cur:"دج",ref:"الأجر المرجعي",rate:"نسبة التقاعد",gross:"المعاش الخام",ss:"اقتطاع الضمان الاجتماعي 2%",irg:"الضريبة على الدخل IRG",maj:"زيادة الزوج المكفول",ratio:"الصافي مقارنة بالأجر المرجعي",min:"رُفع المبلغ إلى الحد الأدنى القانوني.",max:"طُبق السقف: 15 مرة الأجر الوطني الأدنى المضمون.",ageW:"السن أقل من السن القانونية ({a} سنة). النتيجة افتراضية، إلا في حالات التقاعد الخاصة التي يقررها CNR.",alloc:"أقل من 15 سنة: لا يوجد معاش، بل منحة تقاعد ابتداء من سن 60 سنة.",none:"أقل من 5 سنوات: لا يحق الاستفادة من معاش ولا من منحة التقاعد.",allocAge:"منحة التقاعد تشترط بلوغ 60 سنة.",err:"أدخل السن وعدد السنوات (من 0 إلى 50) والأجر بشكل صحيح.",law:"الأساس القانوني",laws:["القانون 83-12 المؤرخ في 2 يوليو 1983 المتعلق بالتقاعد، المعدل والمتمم.","2.5% عن كل سنة معتمدة، بحد أقصى 80%.","الحد الأدنى للمعاش: 100% من الأجر الوطني الأدنى المضمون (24000 دج منذ جانفي 2026).","الحد الأقصى الخام: 15 مرة الأجر الأدنى (360000 دج).","اقتطاع 2% للضمان الاجتماعي على المعاشات التي تفوق الأجر الأدنى.","IRG: إعفاء إلى غاية 30000 دج، وتخفيض خاص بالمتقاعدين إلى غاية 42500 دج (المادة 104 من قانون الضرائب المباشرة).","لا تشمل الحاسبة حالات المجاهدين والتقاعد المسبق والأعمال الشاقة."],foot:"تطبيق تقديري غير رسمي، ولا يمثل CNR ولا أي مؤسسة. المبلغ النهائي يحدده الصندوق الوطني للتقاعد."},
+fr:{title:"Calculateur de pension de retraite nette",sex:"Sexe",man:"Homme",woman:"Femme",age:"Âge (ans)",kids:"Enfants élevés pendant au moins 9 ans",years:"Années validées",yearsH:"15 ans minimum pour une pension, dont 7,5 ans de travail effectif cotisé.",mode:"Saisie du salaire",one:"Un salaire mensuel",five:"Moyenne sur 5 ans",sal:"Salaire mensuel soumis à cotisation (DA)",fiveL:"Salaire mensuel moyen soumis à cotisation, par année (DA)",year:"Année",salH:"Saisir le salaire avant la retenue de 9 % et l'IRG, sans panier, transport ni allocations familiales. La loi retient la moyenne des 5 dernières ou des 5 meilleures années. Un seul salaire donne une estimation.",spouse:"Conjoint à charge aux ressources inférieures à la pension minimale",go:"Calculer ma pension",net:"Pension nette mensuelle",netA:"Allocation nette mensuelle",cur:"DA",ref:"Salaire de référence",rate:"Taux de pension",gross:"Pension brute",ss:"Retenue sécurité sociale 2 %",irg:"IRG",maj:"Majoration conjoint à charge",ratio:"Net par rapport au salaire de référence",min:"Montant relevé au minimum légal.",max:"Plafond appliqué : 15 fois le SNMG.",ageW:"Âge inférieur à l'âge légal ({a} ans). Résultat théorique, sauf cas de départ anticipé admis par la CNR.",alloc:"Moins de 15 ans : pas de pension, mais une allocation de retraite à partir de 60 ans.",none:"Moins de 5 ans : aucun droit à la pension ni à l'allocation.",allocAge:"L'allocation de retraite exige 60 ans révolus.",err:"Vérifiez l'âge, les années (0 à 50) et le salaire.",law:"Base légale",laws:["Loi 83-12 du 2 juillet 1983 relative à la retraite, modifiée et complétée.","2,5 % par année validée, plafonné à 80 %.","Pension minimale : 100 % du SNMG (24 000 DA depuis janvier 2026).","Maximum brut : 15 fois le SNMG (360 000 DA).","Retenue de 2 % sur les pensions supérieures au SNMG.","IRG : exonération jusqu'à 30 000 DA, lissage propre aux retraités jusqu'à 42 500 DA (art. 104 du CIDTA).","Les cas moudjahidine, départ anticipé et travail pénible ne sont pas traités."],foot:"Estimation non officielle, sans lien avec la CNR ni une entreprise. Seule la Caisse nationale des retraites fixe le montant définitif."}};
+function irg(x){
+ if(x<=30000)return 0;
+ const b=[[20000,40000,.23],[40000,80000,.27],[80000,160000,.30],[160000,320000,.33],[320000,Infinity,.35]];
+ let t=b.reduce((s,[a,z,r])=>s+Math.max(0,Math.min(x,z)-a)*r,0);
+ t-=Math.min(1500,Math.max(1000,t*.4));
+ if(x<42500)t=t*93/61-81213/41;
+ return Math.max(0,t);
+}
+function pension(ref,years,spouse){
+ const alloc=years<15,rate=Math.min(years*2.5,80);
+ let gross=ref*rate/100,min=false,max=false;
+ const floor=alloc?ALLOC_MIN:SNMG;
+ if(gross<floor){gross=floor;min=true}
+ if(gross>15*SNMG){gross=15*SNMG;max=true}
+ const ss=gross>SNMG?gross*.02:0,tax=irg(gross-ss),maj=spouse&&!alloc?SPOUSE:0;
+ return{alloc,rate,gross,ss,tax,maj,min,max,net:gross-ss-tax+maj};
+}
+const $=id=>document.getElementById(id);
+let lang="ar",sex="m",mode="one",done=false;
+const latin=s=>s.replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-1776).replace(/[\u066B,]/g,".").replace(/[\s\u066C]/g,"");
+const num=id=>{const s=latin($(id).value);return/^\d+(\.\d+)?$/.test(s)?+s:NaN};
+const fmt=n=>n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+for(let i=1;i<=5;i++)$("five").insertAdjacentHTML("beforeend",`<div><label for="y${i}"><span data-t="year"></span> ${i}</label><input id="y${i}" inputmode="decimal"></div>`);
+function setLang(l){
+ lang=l;document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);
+ $("laws").innerHTML=T[l].laws.map(x=>`<li>${x}</li>`).join("");
+ $("ar").className=l=="ar"?"on":"";$("fr").className=l=="fr"?"on":"";
+ if(done)calc();
+}
+function calc(){
+ done=true;const t=T[lang],out=$("out");
+ const msg=(x,bad)=>`<div class="msg${bad?" bad":""}">${x}</div>`;
+ const age=num("age"),years=num("years"),kids=sex=="f"?num("kids"):0;
+ let ref=mode=="one"?num("sal"):[1,2,3,4,5].reduce((s,i)=>s+num("y"+i),0)/5;
+ if(!(age>=18&&age<=100&&years>=0&&years<=50&&ref>0&&kids>=0)){out.innerHTML=msg(t.err,true);return}
+ if(years<5){out.innerHTML=msg(t.none,true);return}
+ const legal=sex=="m"?60:55-Math.min(Math.floor(kids),3);
+ if(years<15&&age<60){out.innerHTML=msg(t.alloc+" "+t.allocAge,true);return}
+ const r=pension(ref,years,$("spouse").checked);
+ const row=(k,v)=>`<div class="row"><span>${k}</span><b>${v}</b></div>`;
+ const m=(v,s="")=>`<bdi dir="ltr">${s}${fmt(v)}</bdi> ${t.cur}`;
+ out.innerHTML=(r.alloc?msg(t.alloc):age<legal?msg(t.ageW.replace("{a}",legal),true):"")
+ +`<div class="card result"><div>${r.alloc?t.netA:t.net}</div><div class="big">${fmt(r.net)}</div><div>${t.cur}</div></div>`
+ +`<div class="card">`+row(t.ref,m(ref))+row(t.rate,`<bdi dir="ltr">${r.rate} %</bdi>`)+row(t.gross,m(r.gross))+row(t.ss,m(r.ss,"- "))+row(t.irg,m(r.tax,"- "))+(r.maj?row(t.maj,m(r.maj,"+ ")):"")+row(t.ratio,`<bdi dir="ltr">${(r.net/ref*100).toFixed(1)} %</bdi>`)+`</div>`
+ +(r.min?msg(t.min):"")+(r.max?msg(t.max):"");
+}
+function seg(id,fn){$(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$(id).children].forEach(c=>c.classList.toggle("on",c==b));fn(b.dataset.v);if(done)calc()}}
+seg("sex",v=>{sex=v;$("kidsBox").hidden=v!="f";$("age").value=v=="f"?55:60});
+seg("mode",v=>{mode=v;$("oneBox").hidden=v!="one";$("fiveBox").hidden=v!="five"});
+document.addEventListener("input",e=>{if(e.target.inputMode){const v=e.target.value.replace(/[\u0660-\u0669\u06F0-\u06F9]/g,d=>d.charCodeAt(0)&15);if(v!=e.target.value)e.target.value=v}});
+$("go").onclick=()=>{calc();$("out").scrollIntoView({behavior:"smooth"})};
+$("ar").onclick=()=>setLang("ar");$("fr").onclick=()=>setLang("fr");
+setLang("ar");
+const snap=()=>({lang,sex,mode,done,spouse:$("spouse").checked,v:[...document.querySelectorAll("input:not([type=checkbox])")].map(e=>[e.id,e.value])});
+const start=d=>{if(!d||!d.lang)return;$("sex").querySelector(`[data-v=${d.sex}]`).click();$("mode").querySelector(`[data-v=${d.mode}]`).click();d.v.forEach(([i,v])=>{if($(i))$(i).value=v});$("spouse").checked=d.spouse;done=d.done;setLang(d.lang)};
+window.claude?.hot?.snapshot(snap);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
